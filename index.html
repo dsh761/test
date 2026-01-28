@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List Task</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons (using CDN for simplicity) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Onboarding Screen -->
+        <div id="onboarding-screen" class="screen active">
+            <div class="onboarding-header">
+                <button class="btn-text">Skip</button>
+            </div>
+
+            <div class="onboarding-content">
+                <div class="illustration-placeholder">
+                    <div class="blue-box">
+                        <i class="fas fa-check check-icon"></i>
+                    </div>
+                </div>
+
+                <div class="dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+
+                <h1>Master Your Day</h1>
+                <p>Organize your tasks, manage projects, and achieve your goals with ease and precision.</p>
+            </div>
+
+            <div class="onboarding-actions">
+                <button id="get-started-btn" class="btn btn-primary">Get Started</button>
+                <button class="btn btn-outline">Log In</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <header class="dashboard-header">
+                <div class="date-display">
+                    <i class="far fa-calendar"></i>
+                    <span>MONDAY, OCT 23</span>
+                </div>
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User">
+                </div>
+            </header>
+
+            <h1 class="page-title">Today</h1>
+
+            <div class="progress-card">
+                <div class="progress-info">
+                    <div>
+                        <h3>Daily Progress</h3>
+                        <p class="progress-text">8 of 12 tasks completed</p>
+                    </div>
+                    <div class="progress-percentage">65%</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 65%"></div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <button class="filter-chip active">All</button>
+                <button class="filter-chip">Work</button>
+                <button class="filter-chip">Personal</button>
+                <button class="filter-chip">Health</button>
+            </div>
+
+            <div class="task-section">
+                <h4 class="section-title">ONGOING</h4>
+                <div id="ongoing-tasks" class="task-list">
+                    <!-- Tasks will be injected here -->
+                    <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div class="task-content">
+                            <div class="task-title">Design System Update</div>
+                            <div class="task-meta">
+                                <span>9:30 AM</span>
+                                <span class="dot-separator">•</span>
+                                <span class="task-tag tag-work">WORK</span>
+                            </div>
+                        </div>
+                        <button class="task-menu"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+
+                    <div class="task-item">
+                        <div class="task-checkbox"></div>
+                        <div class="task-content">
+                            <div class="task-title">Gym Session - Leg Day</div>
+                            <div class="task-meta">
+                                <span>5:00 PM</span>
+                                <span class="dot-separator">•</span>
+                                <span class="task-tag tag-health">HEALTH</span>
+                            </div>
+                        </div>
+                        <button class="task-menu"><i class="fas fa-ellipsis-v"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="task-section">
+                <h4 class="section-title">COMPLETED</h4>
+                <div id="completed-tasks" class="task-list">
+                    <div class="task-item completed">
+                        <div class="task-checkbox checked"><i class="fas fa-check"></i></div>
+                        <div class="task-content">
+                            <div class="task-title">Morning Standup</div>
+                            <div class="task-meta">
+                                <span>Completed at 9:05 AM</span>
+                            </div>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacer for FAB and Bottom Nav -->
+            <div style="height: 100px;"></div>
+
+            <button class="fab">
+                <i class="fas fa-plus"></i>
+            </button>
+
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Tasks</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-folder"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Insights</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
