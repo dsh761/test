@@ -1,0 +1,441 @@
+:root {
+    --bg-color: #121212;
+    --primary-color: #246bfd;
+    --text-color: #ffffff;
+    --secondary-text-color: #a0a0a0;
+    --card-bg-color: #1e1e1e;
+    --input-bg-color: #2a2d36;
+    --border-color: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+#app {
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    position: relative;
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    display: none;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Typography */
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+p {
+    font-size: 16px;
+    color: var(--secondary-text-color);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: opacity 0.2s;
+}
+
+.btn:active {
+    opacity: 0.8;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid #333;
+    color: white;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Onboarding Screen Specifics */
+.onboarding-header {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+
+.onboarding-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustration-placeholder {
+    width: 280px;
+    height: 280px;
+    background-color: #181a20;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.blue-box {
+    width: 100px;
+    height: 100px;
+    background-color: var(--primary-color);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(36, 107, 253, 0.3);
+}
+
+.check-icon {
+    font-size: 48px;
+    color: white;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #333;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background-color: var(--primary-color);
+    width: 24px;
+    border-radius: 4px;
+}
+
+.onboarding-actions {
+    margin-bottom: 20px;
+}
+
+/* Dashboard Screen Specifics */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.date-display {
+    display: flex;
+    align-items: center;
+    color: var(--secondary-text-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.date-display i {
+    margin-right: 8px;
+    color: var(--primary-color);
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.page-title {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.progress-card {
+    background-color: var(--card-bg-color);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.progress-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--secondary-text-color);
+    text-align: left;
+    margin-bottom: 0;
+}
+
+.progress-percentage {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: #333;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-chip {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #777;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.filter-chip.active {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.task-section {
+    margin-bottom: 24px;
+}
+
+#completed-tasks {
+    padding-bottom: 100px; /* Ensure space for FAB and Nav */
+}
+
+.section-title {
+    font-size: 12px;
+    color: var(--secondary-text-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    background-color: var(--card-bg-color);
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.task-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #555;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-checkbox.checked {
+    background-color: var(--secondary-text-color); /* Completed tasks are grayed out mostly */
+    border-color: transparent;
+    color: #121212;
+}
+
+.task-item.completed .task-checkbox.checked {
+    background-color: #a0a0a0;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--secondary-text-color);
+}
+
+.task-meta {
+    font-size: 12px;
+    color: var(--secondary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot-separator {
+    font-size: 8px;
+}
+
+.task-tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tag-work {
+    background-color: rgba(36, 107, 253, 0.2);
+    color: var(--primary-color);
+}
+
+.tag-health {
+    background-color: rgba(0, 255, 0, 0.1);
+    color: #00ff00;
+}
+
+.tag-personal {
+    background-color: rgba(255, 165, 0, 0.1);
+    color: orange;
+}
+
+.task-menu {
+    background: none;
+    border: none;
+    color: var(--secondary-text-color);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* FAB */
+.fab {
+    position: absolute;
+    bottom: 90px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(36, 107, 253, 0.4);
+    cursor: pointer;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--bg-color); /* Or card-bg-color if distinct */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #333;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--secondary-text-color);
+    gap: 4px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+.nav-item i {
+    font-size: 20px;
+}
+
+.nav-item span {
+    font-size: 10px;
+    font-weight: 500;
+}
